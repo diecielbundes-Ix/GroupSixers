@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BMI Calculator - Step 2</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="split-layout">
+    <div class="split-screen">
+        <div class="split-left animated fadeIn">
+            <div style="position: absolute; top: 30px; left: 8%; font-weight: 900; font-size: 24px;">BMI.</div>
+            
+            <h1>Step 2</h1>
+            <p class="subtext">Enter your measurements.</p>
+            
+            <form method="POST">
+                <div class="form-row">
+                    <div class="form-column animated slideUp delay-1">
+                        <label class="haze-label">Weight (kg)</label>
+                        <input type="number" step="0.1" name="weight" class="haze-input" required>
+                    </div>
+                    <div class="form-column animated slideUp delay-2">
+                        <label class="haze-label">Height (m)</label>
+                        <input type="number" step="0.01" name="height" class="haze-input" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="haze-btn animated slideUp delay-3">Calculate</button>
+                <a href="{{ url_for('clear') }}" class="haze-btn-secondary animated slideUp delay-4">Clear</a>
+            </form>
+        </div>
+        
+        <div class="split-right animated fadeIn delay-1">
+            <div class="circle-decoration animated slideUp delay-2">
+                <!-- Ruler / Scale SVG -->
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12h20"></path>
+                    <path d="M6 12v-3"></path>
+                    <path d="M10 12v-5"></path>
+                    <path d="M14 12v-3"></path>
+                    <path d="M18 12v-5"></path>
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                </svg>
+            </div>
+            <h2 class="animated slideUp delay-3">BMI Categories</h2>
+            <div class="animated slideUp delay-4" style="color: #aaa; text-align: left; max-width: 80%; line-height: 1.8; font-size: 16px;">
+                <p>The weight and height is used to determine if someone is underweight, normal, overweight, or obese.</p>
+                <ul style="list-style: none; padding: 0; margin-top: 20px;">
+                    <li><strong>&lt; 18.5</strong> — Underweight</li>
+                    <li><strong>18.5 - 24.9</strong> — Normal weight</li>
+                    <li><strong>25 - 29.9</strong> — Overweight</li>
+                    <li><strong>&ge; 30</strong> — Obese</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
